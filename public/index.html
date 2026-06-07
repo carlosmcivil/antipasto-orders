@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserva de Antipasto</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>Antipasto &mdash; Reserva de pedidos</h1>
+      <p class="tagline">Concesionario &middot; Entrega 12:00 PM &middot; Solo efectivo</p>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="notices">
+      <div class="notice notice--hours">
+        <strong>Horario de pedidos:</strong> 6:00 AM &ndash; 2:00 PM<br>
+        <small>Los pedidos se entregan a las 12:00 PM del mismo d&iacute;a</small>
+      </div>
+      <div class="notice notice--cash">
+        <strong>Solo se acepta efectivo</strong> en el lugar de entrega<br>
+        <small>Tene el dinero listo al retirar tu pedido</small>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Hacer un pedido</h2>
+      <form id="orderForm" novalidate>
+
+        <div class="field">
+          <label for="nombre">Tu nombre <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="nombre" name="nombre"
+                 placeholder="Ej: Juan P&eacute;rez" autocomplete="name" required />
+          <span class="field-error" id="nombreError" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="sitio">Lugar de entrega</label>
+          <input type="text" id="sitio" value="Concesionario" readonly />
+          <small class="field-hint">Campo fijo</small>
+        </div>
+
+        <div class="field">
+          <label for="hora">Hora de entrega</label>
+          <input type="text" id="hora" value="12:00 PM" readonly />
+          <small class="field-hint">Campo fijo &mdash; todos los pedidos se entregan a las 12:00 PM</small>
+        </div>
+
+        <div class="field">
+          <label for="producto">Producto</label>
+          <select id="producto" name="producto">
+            <option value="" disabled selected>Cargando&hellip;</option>
+          </select>
+        </div>
+
+        <p class="cash-note">
+          Recordatorio: el pago es <strong>exclusivamente en efectivo</strong>
+          al retirar el pedido en el concesionario.
+        </p>
+
+        <button type="submit" id="submitBtn">Confirmar reserva</button>
+      </form>
+
+      <div id="formMessage" class="message" role="alert" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Pedidos del d&iacute;a</h2>
+        <button type="button" id="refreshBtn" class="btn-secondary">Actualizar</button>
+      </div>
+      <div id="ordersList" aria-live="polite">
+        <p class="placeholder">Cargando pedidos&hellip;</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Antipasto &middot; Entrega 12:00 PM &middot; Solo efectivo &middot; Pedidos: 6:00 AM &ndash; 2:00 PM</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
